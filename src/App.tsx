@@ -16,9 +16,8 @@ import {
   FaHome, FaDatabase, FaChartBar, FaMapMarkerAlt, FaSun, FaExternalLinkAlt,
   FaAward, FaTools, FaCheckCircle, FaLayerGroup, FaCogs, FaLeaf, FaTable,
   FaGlobeAmericas, FaStream, FaTemperatureHigh, FaTint, FaMountain,
-  FaRoad, FaBolt, FaFlagCheckered, FaChartPie,FaDownload ,
-} from 'react-icons/fa';
-
+  FaRoad, FaBolt, FaFlagCheckered, FaChartPie,FaDownload , FaBookOpen,
+  FaFacebookF, FaInstagram, FaWhatsapp, FaUsers } from 'react-icons/fa';
 import icon from 'leaflet/dist/images/marker-icon.png';
 import iconShadow from 'leaflet/dist/images/marker-shadow.png';
 
@@ -166,6 +165,83 @@ const optimalSitesData = [
   }
 ];
 
+// بيانات فريق العمل
+const teamData = {
+  leader: {
+    name: "أبو السعود اشرف أبو السعود محمود",
+    role: "قائد الفريق",
+    imageUrl: "/team-leader.jpg", // حط صورة التيم ليدر في فولدر public بنفس الاسم ده
+    facebook: "https://www.facebook.com/share/1JvMUuvGBM/",
+    instagram: "https://www.instagram.com/aboalsoud_ashraf?lqvp=MWNobGYybWFvaGRucw==",
+    whatsapp: "https://wa.me/qr/UNUC7KDBUWR3B1" // الرقم بكود الدولة
+  },
+  members: [
+    { name: "محمد على عبد الرحيم احمد" },
+    { name: "محمد على كمال على " },
+    { name: "احمد جمال حسن محمود" },
+    { name: "عثمان مجدى عثمان" },
+    { name: "احمد جمال محمد على" },
+    { name: "احمد رفعت محمد عبد اللطيف" },
+    { name: "احمد سمير عطا" },
+    { name: "احمد شعبان الجبالي محمد" },
+    { name: "احمد عيد النصر علي" },
+    { name: "احمد ناجى فؤاد الديب" },
+    { name: "احمد محمد عثمان احمد " },
+    { name: "ادهم محمد حسين حامد" },
+    { name: "اسلام احمد هاشم الزهري" },
+    { name: "اسلام  حسين محمود" },
+    { name: "اسلام مجدي جابر خيامي" },
+    { name: "أنور رفعت أنور احمد" },
+    { name: "ايمن فوزي عبد الرحيم احمد" },
+    { name: "ايمن محمد السيد قاسم" },
+    { name: "باسم سعيد محمد ياسين" },
+    { name: "بدر هاشم محمد عبد الحليم" },
+    { name: "بهاء خلف محمد السيد" },
+    { name: "جمال نصار جمال رضوان" },
+    { name: "حازم ايمن جعفري امين" },
+    { name: "حازم عباس طه محمد" },
+    { name: "حسن عاطف حامد محمد" },
+    { name: "حماده حمدون عبدالرحمن محمود" },
+    { name: "خالد احمد  عبدالمجيد محمد" },
+    { name: "خالد عبدالنعيم على " },
+    { name: "زياد احمد رشاد محمود" },
+    { name: "عبدالوادود عارف عبدالله عبدالمنعم " },
+    { name: "عبدالله احمد فتح الله على" },
+    { name: "عبدالله محمد رشاد جاد" },
+    { name: "عمر حامد عبد الرحيم على" },
+    { name: "عمر كامل محمد يوسف" },
+    { name: "عمرو ايمن محمد على محمود" },
+    { name: "عمرو عز السيد قشمر" },
+    { name: "كريم عاطف إبراهيم محمد" },
+    { name: "مروان صفوت فتح الله" },
+    { name: "محمد جمال محمد حسين" },
+    { name: "محمد حجاج يوسف محمد" },
+    { name: "محمد حمادة ابو زيد حسن" },
+    { name: "محمد خلف الله عبد المجيد عبد الواحد" },
+    { name: "محمد شعبان ثابت عبد الحميد" },
+    { name: "محمود الخطيب محمد" },
+    { name: "محمود محمد سمير عثمان" },
+    { name: "مصطفى رجب حماده منصور" },
+    { name: "مصطفى عفت احمد محمد" },
+    { name: "مصطفى ناصر محمد صالح" },
+    { name: "مهدي السيد محمود السيد" },
+    { name: "مؤمن رمضان شعبان السمان " },
+    { name: "نور الدين علاء احمد عبد الحميد" },
+    { name: "هشام اشرف جاد توفيق" },
+    { name: "وليد فهد محمد احمد" },
+    { name: "يحيي خالد حسين احمد" },
+    { name: "يوسف احمد محمد على" },
+    { name: "يوسف عصام شعبان  السيد" },
+    { name: "يوسف علاء حسن احمد " },
+    { name: "يوسف على محمد عباس" },
+
+ 
+  ]
+};
+
+
+
+
 const combinedAnalysisSections = [
   {
     sectionId: "12",
@@ -300,6 +376,7 @@ export default function App() {
   const [selectedSiteForAI, setSelectedSiteForAI] = useState(optimalSitesData[0]);
 const [index, setIndex] = useState(-1);
   const [showAllImages, setShowAllImages] = useState(false);
+  const [pdfLoaded, setPdfLoaded] = useState(false);
   useEffect(() => {
     // 1. الطبقات الأساسية (تحتاج تحويل UTM)
     fetch('/suitable-high.geojson')
@@ -377,7 +454,9 @@ const [index, setIndex] = useState(-1);
                 <button onClick={() => scrollToSection('data-analysis')} className="gn-link">البيانات والتحليل</button>
                 <button onClick={() => scrollToSection('optimal-sites')} className="gn-link">المواقع المثلى</button>
                 <button onClick={() => scrollToSection('gallery')} className="gn-link">المعرض</button>
-                <button onClick={() => scrollToSection('thanks')} className="gn-link">شكر وتقدير</button>
+<button onClick={() => scrollToSection('project-book')} className="gn-link">الكتاب</button>
+<button onClick={() => scrollToSection('team')} className="gn-link">فريق العمل</button>
+<button onClick={() => scrollToSection('thanks')} className="gn-link">شكر وتقدير</button>
               </div>
             ) : (
               <button
@@ -1396,6 +1475,148 @@ const [index, setIndex] = useState(-1);
                   </div>
                 </div>
               </section>
+              {/* سكشن كتاب المشروع PDF */}
+              <section id="project-book" className="scroll-mt-24">
+                <div className="gn-card p-8 md:p-12 rounded-3xl space-y-8 shadow-2xl">
+                  
+                  {/* العنوان */}
+                  <div className="text-center space-y-3">
+                    <div className="gn-icon-box inline-flex p-4 rounded-full mb-2">
+                      <FaBookOpen className="w-8 h-8 text-[#e9c98a]" />
+                    </div>
+                    <h2 className="gn-display text-3xl md:text-4xl font-semibold text-white">
+                      كتاب المشروع 
+                    </h2>
+                    <div className="mx-auto h-px w-32 bg-gradient-to-r from-transparent via-[#e9c98a] to-transparent"></div>
+                    <p className="gn-muted max-w-2xl mx-auto pt-2">
+                      تصفح الكتاب كاملاً داخل الموقع، أو حمّله بصيغة PDF للاطلاع عليه في أي وقت
+                    </p>
+                  </div>
+
+                  {/* عارض PDF */}
+                  <div className="relative rounded-2xl overflow-hidden border border-[#e9c98a]/30 bg-black/40 p-2 shadow-2xl">
+                    <div className="relative w-full h-[600px] md:h-[750px] rounded-xl overflow-hidden bg-[#0a1512]">
+                      <object
+  data="/project-book.pdf#toolbar=1&navpanes=0&scrollbar=1&view=FitH"
+  type="application/pdf"
+  className="w-full h-full border-0 rounded-xl"
+>
+  <div className="flex flex-col items-center justify-center h-full p-6 text-center space-y-4">
+    <p className="text-sm gn-muted">
+      متصفحك لا يدعم عرض PDF مباشرة داخل الصفحة.
+    </p>
+    <a
+      href="/project-book.pdf"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="gn-btn-gold px-6 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2"
+    >
+      <FaExternalLinkAlt className="w-4 h-4" />
+      فتح الكتاب في تاب جديد
+    </a>
+  </div>
+</object>
+                    </div>
+                    <div className="text-center p-3 text-xs gn-muted border-t border-white/10 mt-2">
+                      📄 كتاب المشروع - يمكنك التقليب والسكرول داخل العارض
+                    </div>
+                  </div>
+
+                  {/* أزرار التحميل والفتح */}
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+                    <a
+                      href="/project-book.pdf"
+                      download
+                      className="gn-btn-gold px-8 py-3 rounded-xl font-bold text-sm flex items-center gap-2 w-full sm:w-auto justify-center"
+                    >
+                      <FaDownload className="w-4 h-4" />
+                      تحميل الكتاب (PDF)
+                    </a>
+                    <a
+                      href="/project-book.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="gn-btn-outline px-8 py-3 rounded-xl font-bold text-sm flex items-center gap-2 w-full sm:w-auto justify-center"
+                    >
+                      <FaExternalLinkAlt className="w-4 h-4" />
+                      فتح في تاب جديد
+                    </a>
+                  </div>
+
+                </div>
+              </section>
+
+  
+                           {/* سكشن فريق العمل */}
+              <section id="team" className="scroll-mt-24 animate-fade-in">
+                {/* البرواز الكبير اللي شايل كل حاجة (التيم ليدر والأعضاء) */}
+                <div className="gn-card p-8 md:p-12 rounded-3xl space-y-10 shadow-2xl border border-[#e9c98a]/30 relative overflow-hidden">
+                  
+                  {/* تأثير إضاءة خفيف في الخلفية */}
+                  <div className="absolute top-0 right-0 w-64 h-64 bg-[#c9974a]/10 blur-[100px] rounded-full pointer-events-none"></div>
+
+                  {/* عنوان السكشن */}
+                  <div className="text-center space-y-3 relative z-10">
+                    <div className="gn-icon-box inline-flex p-4 rounded-full mb-2">
+                      <FaUsers className="w-8 h-8 text-[#e9c98a]" />
+                    </div>
+                    <h2 className="gn-display text-3xl md:text-4xl font-semibold text-white">فريق العمل</h2>
+                    <div className="mx-auto h-px w-32 bg-gradient-to-r from-transparent via-[#e9c98a] to-transparent"></div>
+                    <p className="gn-muted max-w-2xl mx-auto pt-2">العقول التي عملت على إخراج هذا المشروع للنور</p>
+                  </div>
+
+                  {/* كارت التيم ليدر (من غير برواز خارجي عشان هو أصلاً جوه البرواز الكبير) */}
+                  <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16 pt-6 pb-10 border-b border-white/10 relative z-10">
+                    {/* صورة التيم ليدر */}
+                    <div className="relative group">
+                      <div className="absolute inset-0 bg-gradient-to-tr from-[#c9974a] to-[#e9c98a] rounded-full blur-md opacity-70 group-hover:opacity-100 transition-opacity"></div>
+                      <img 
+                        src={teamData.leader.imageUrl} 
+                        alt={teamData.leader.name} 
+                        className="relative w-40 h-40 md:w-48 md:h-48 object-cover rounded-full border-4 border-[#050b0a] shadow-xl"
+                        onError={(e) => { (e.target as HTMLImageElement).src = 'https://via.placeholder.com/200x200?text=Team+Leader'; }}
+                      />
+                    </div>
+
+                    {/* بيانات التيم ليدر */}
+                    <div className="text-center md:text-right space-y-4">
+                      <div>
+                        <span className="gn-chip inline-block px-4 py-1.5 rounded-full text-xs font-bold mb-3">
+                          {teamData.leader.role}
+                        </span>
+                        <h3 className="gn-display text-3xl md:text-4xl font-bold text-white">
+                          {teamData.leader.name}
+                        </h3>
+                      </div>
+                      
+                      {/* أيقونات السوشيال ميديا */}
+                      <div className="flex items-center justify-center md:justify-start gap-3 pt-2">
+                        <a href={teamData.leader.facebook} target="_blank" rel="noopener noreferrer" className="p-3 bg-[#e9c98a]/10 hover:bg-[#e9c98a]/20 text-[#e9c98a] border border-[#e9c98a]/30 rounded-full transition-all hover:-translate-y-1" title="فيسبوك">
+                          <FaFacebookF className="w-5 h-5" />
+                        </a>
+                        <a href={teamData.leader.instagram} target="_blank" rel="noopener noreferrer" className="p-3 bg-[#e9c98a]/10 hover:bg-[#e9c98a]/20 text-[#e9c98a] border border-[#e9c98a]/30 rounded-full transition-all hover:-translate-y-1" title="انستجرام">
+                          <FaInstagram className="w-5 h-5" />
+                        </a>
+                        <a href={teamData.leader.whatsapp} target="_blank" rel="noopener noreferrer" className="p-3 bg-[#e9c98a]/10 hover:bg-[#e9c98a]/20 text-[#e9c98a] border border-[#e9c98a]/30 rounded-full transition-all hover:-translate-y-1" title="واتساب">
+                          <FaWhatsapp className="w-5 h-5" />
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* شبكة باقي الأعضاء (5 في الصف ومن غير دواير) */}
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 pt-4 relative z-10">
+                    {teamData.members.map((member, index) => (
+                      <div key={index} className="gn-cell p-4 rounded-xl flex flex-col items-center justify-center text-center hover:bg-[#e9c98a]/5 transition-colors border border-white/5 hover:border-[#e9c98a]/40">
+                        <h4 className="text-white font-semibold text-sm md:text-base">{member.name}</h4>
+                        <span className="text-[10px] md:text-xs gn-muted mt-1">عضو فريق</span>
+                      </div>
+                    ))}
+                  </div>
+
+                </div>
+              </section>
+
 
                                      <section id="gallery" className="scroll-mt-24">
               {/* البرواز الكبير اللي شايل كل حاجة */}
